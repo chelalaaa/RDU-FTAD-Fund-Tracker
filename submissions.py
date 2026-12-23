@@ -36,8 +36,8 @@ DOC_STATES=('Preparing','Ready for submission','Submitted','Received / under rev
 PENDING_STATES=('Submitted','Received / under review','Returned for correction')
 SUBMITTED_STATES=('Submitted','Received / under review','Returned for correction','Approved / accepted')
 def doc_age(d,asof=None):
-    if d.get('status') in ('Approved / accepted','Not applicable') or not d.get('office_since'): return None
+    if d.get('status') not in PENDING_STATES or not d.get('office_since'): return None
     return max(0,((asof or today())-date.fromisoformat(d['office_since'])).days)
 def doc_report(d,tx=None):
     tx=tx or {}
-    return {'Tracking ID':tx_id(d['tx_id']),'Unit':tx.get('unit',''),'Activity':tx.get('activity',''),'Expense particulars':tx.get('particulars',''),'Phase':PHASES.get(d['kind'],'Other'),'Document':TYPES.get(d['kind'],d['kind']),'Reference':d['reference'],'Status':d['status'],'Date submitted':d.get('submitted_on') or '', 'Current office':d['office'],'Office since':d.get('office_since') or '', 'Days held':doc_age(d),'File':d.get('filename') or '', 'Receipt acknowledged by':d.get('ack_by') or '', 'Receipt acknowledged at':d.get('ack_at') or '', 'Remarks':d['remarks']}
+    return {'Tracking ID':tx_id(d['tx_id']),'Unit':tx.get('unit',''),'Activity':tx.get('activity',''),'Expense particulars':tx.get('particulars',''),'Phase':PHASES.get(d['kind'],'Other'),'Document':TYPES.get(d['kind'],d['kind']),'Reference':d['reference'],'Status':d['status'],'Date submitted':d.get('submitted_on') or '', 'Current office':d['office'],'Office since':d.get('office_since') or '', 'Days held':doc_age(d),'File':d.get('filename') or '', 'Remarks':d['remarks']}
